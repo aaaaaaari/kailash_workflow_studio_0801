@@ -1,0 +1,2368 @@
+{
+  "schemas": {
+    "Body_login_oauth2_api_v1_auth_login_oauth2_post": {
+      "properties": {
+        "grant_type": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^password$"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Grant Type"
+        },
+        "username": {
+          "type": "string",
+          "title": "Username"
+        },
+        "password": {
+          "type": "string",
+          "format": "password",
+          "title": "Password"
+        },
+        "scope": {
+          "type": "string",
+          "title": "Scope",
+          "default": ""
+        },
+        "client_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Client Id"
+        },
+        "client_secret": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "format": "password",
+          "title": "Client Secret"
+        }
+      },
+      "type": "object",
+      "required": ["username", "password"],
+      "title": "Body_login_oauth2_api_v1_auth_login_oauth2_post"
+    },
+    "BulkExportRequest": {
+      "properties": {
+        "workflow_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "title": "Workflow Ids",
+          "description": "List of workflow IDs to export"
+        },
+        "format": {
+          "type": "string",
+          "title": "Format",
+          "description": "Export format for all workflows"
+        },
+        "package_name": {
+          "type": "string",
+          "title": "Package Name",
+          "description": "Package name for bundled export"
+        },
+        "include_shared_utils": {
+          "type": "boolean",
+          "title": "Include Shared Utils",
+          "description": "Include shared utility functions",
+          "default": true
+        }
+      },
+      "type": "object",
+      "required": ["workflow_ids", "format", "package_name"],
+      "title": "BulkExportRequest",
+      "description": "Bulk export multiple workflows"
+    },
+    "ChatHistoryResponse": {
+      "properties": {
+        "session_id": {
+          "type": "string",
+          "title": "Session Id",
+          "description": "Chat session identifier"
+        },
+        "messages": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "type": "array",
+          "title": "Messages",
+          "description": "Conversation history"
+        },
+        "analytics": {
+          "additionalProperties": true,
+          "type": "object",
+          "title": "Analytics",
+          "description": "Conversation analytics"
+        },
+        "workflow_evolution": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "type": "array",
+          "title": "Workflow Evolution",
+          "description": "Workflow changes over time"
+        }
+      },
+      "type": "object",
+      "required": ["session_id", "messages", "analytics", "workflow_evolution"],
+      "title": "ChatHistoryResponse",
+      "description": "Chat history with analytics"
+    },
+    "ChatRequest": {
+      "properties": {
+        "message": {
+          "type": "string",
+          "title": "Message",
+          "description": "The user's chat message"
+        },
+        "workflow_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Workflow Id",
+          "description": "ID of existing workflow to modify"
+        },
+        "context": {
+          "additionalProperties": true,
+          "type": "object",
+          "title": "Context",
+          "description": "Additional context data"
+        },
+        "language": {
+          "type": "string",
+          "title": "Language",
+          "description": "Language for multi-language support",
+          "default": "en"
+        },
+        "intent_hint": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Intent Hint",
+          "description": "Optional intent hint for faster processing"
+        }
+      },
+      "type": "object",
+      "required": ["message"],
+      "title": "ChatRequest",
+      "description": "Enhanced chat request with advanced context support"
+    },
+    "ChatResponse": {
+      "properties": {
+        "response": {
+          "type": "string",
+          "title": "Response",
+          "description": "AI assistant's response message"
+        },
+        "workflow_update": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/WorkflowUpdate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Workflow creation/modification data"
+        },
+        "suggested_actions": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Suggested Actions",
+          "description": "List of suggested next actions"
+        }
+      },
+      "type": "object",
+      "required": ["response"],
+      "title": "ChatResponse",
+      "description": "Simplified chat response matching frontend expectations exactly\n\nFrontend expects:\n- response: string\n- workflow_update?: WorkflowUpdate | null  \n- suggested_actions?: string[] | null"
+    },
+    "ChatSessionResponse": {
+      "properties": {
+        "session_id": {
+          "type": "string",
+          "title": "Session Id",
+          "description": "Chat session identifier"
+        },
+        "created_at": {
+          "type": "string",
+          "title": "Created At",
+          "description": "Session creation timestamp"
+        },
+        "expires_at": {
+          "type": "string",
+          "title": "Expires At",
+          "description": "Session expiration timestamp"
+        },
+        "capabilities": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "title": "Capabilities",
+          "description": "Available AI capabilities"
+        }
+      },
+      "type": "object",
+      "required": ["session_id", "created_at", "expires_at", "capabilities"],
+      "title": "ChatSessionResponse",
+      "description": "Chat session information"
+    },
+    "CompactRequest": {
+      "properties": {
+        "strategy": {
+          "type": "string",
+          "title": "Strategy",
+          "description": "Compaction strategy",
+          "default": "smart"
+        },
+        "preserve_recent": {
+          "type": "integer",
+          "title": "Preserve Recent",
+          "description": "Number of recent messages to preserve",
+          "default": 3
+        }
+      },
+      "type": "object",
+      "title": "CompactRequest",
+      "description": "Request model for conversation compacting"
+    },
+    "CustomNodeRequest": {
+      "properties": {
+        "node_type": {
+          "type": "string",
+          "title": "Node Type",
+          "description": "Custom node type identifier"
+        },
+        "name": {
+          "type": "string",
+          "title": "Name",
+          "description": "Human-readable node name"
+        },
+        "description": {
+          "type": "string",
+          "title": "Description",
+          "description": "Node description"
+        },
+        "category": {
+          "type": "string",
+          "title": "Category",
+          "description": "Node category"
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "title": "Tags",
+          "description": "Node tags"
+        },
+        "icon": {
+          "type": "string",
+          "title": "Icon",
+          "description": "Node icon",
+          "default": "⚙️"
+        },
+        "node_schema": {
+          "$ref": "#/components/schemas/NodeSchema",
+          "description": "Node configuration schema"
+        },
+        "implementation": {
+          "type": "string",
+          "title": "Implementation",
+          "description": "Python code implementation"
+        }
+      },
+      "type": "object",
+      "required": [
+        "node_type",
+        "name",
+        "description",
+        "category",
+        "node_schema",
+        "implementation"
+      ],
+      "title": "CustomNodeRequest",
+      "description": "Request model for creating custom nodes"
+    },
+    "ExecutionListResponse": {
+      "properties": {
+        "executions": {
+          "items": {
+            "$ref": "#/components/schemas/ExecutionResponse"
+          },
+          "type": "array",
+          "title": "Executions",
+          "description": "List of executions"
+        },
+        "total": {
+          "type": "integer",
+          "title": "Total",
+          "description": "Total number of executions"
+        },
+        "page": {
+          "type": "integer",
+          "title": "Page",
+          "description": "Current page"
+        },
+        "pages": {
+          "type": "integer",
+          "title": "Pages",
+          "description": "Total pages"
+        }
+      },
+      "type": "object",
+      "required": ["executions", "total", "page", "pages"],
+      "title": "ExecutionListResponse",
+      "description": "Response model for execution list"
+    },
+    "ExecutionProgressResponse": {
+      "properties": {
+        "execution_id": {
+          "type": "string",
+          "title": "Execution Id",
+          "description": "Execution ID"
+        },
+        "current_node_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Current Node Id",
+          "description": "Currently executing node"
+        },
+        "progress_percentage": {
+          "type": "integer",
+          "title": "Progress Percentage",
+          "description": "Overall progress percentage"
+        },
+        "status_message": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Status Message",
+          "description": "Current status message"
+        },
+        "estimated_completion_time": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Estimated Completion Time",
+          "description": "Estimated completion time"
+        },
+        "nodes_completed": {
+          "type": "integer",
+          "title": "Nodes Completed",
+          "description": "Nodes completed"
+        },
+        "nodes_total": {
+          "type": "integer",
+          "title": "Nodes Total",
+          "description": "Total nodes"
+        },
+        "nodes_failed": {
+          "type": "integer",
+          "title": "Nodes Failed",
+          "description": "Nodes failed"
+        },
+        "throughput_nodes_per_second": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Throughput Nodes Per Second",
+          "description": "Execution throughput"
+        },
+        "memory_usage_mb": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Memory Usage Mb",
+          "description": "Current memory usage"
+        },
+        "cpu_usage_percentage": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Cpu Usage Percentage",
+          "description": "Current CPU usage"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Updated At",
+          "description": "Last update timestamp"
+        }
+      },
+      "type": "object",
+      "required": [
+        "execution_id",
+        "progress_percentage",
+        "nodes_completed",
+        "nodes_total",
+        "nodes_failed",
+        "updated_at"
+      ],
+      "title": "ExecutionProgressResponse",
+      "description": "Response model for real-time execution progress"
+    },
+    "ExecutionResponse": {
+      "properties": {
+        "id": {
+          "type": "string",
+          "title": "Id",
+          "description": "Execution ID"
+        },
+        "execution_id": {
+          "type": "string",
+          "title": "Execution Id",
+          "description": "Human-readable execution ID"
+        },
+        "workflow_id": {
+          "type": "string",
+          "title": "Workflow Id",
+          "description": "ID of executed workflow"
+        },
+        "tenant_id": {
+          "type": "string",
+          "title": "Tenant Id",
+          "description": "Tenant ID"
+        },
+        "status": {
+          "type": "string",
+          "title": "Status",
+          "description": "Execution status"
+        },
+        "trigger_type": {
+          "type": "string",
+          "title": "Trigger Type",
+          "description": "Trigger type"
+        },
+        "trigger_data": {
+          "additionalProperties": true,
+          "type": "object",
+          "title": "Trigger Data",
+          "description": "Trigger data"
+        },
+        "started_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Started At",
+          "description": "Start timestamp"
+        },
+        "completed_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Completed At",
+          "description": "Completion timestamp"
+        },
+        "duration_seconds": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Duration Seconds",
+          "description": "Execution duration in seconds"
+        },
+        "inputs": {
+          "additionalProperties": true,
+          "type": "object",
+          "title": "Inputs",
+          "description": "Execution inputs"
+        },
+        "outputs": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Outputs",
+          "description": "Execution outputs"
+        },
+        "total_nodes": {
+          "type": "integer",
+          "title": "Total Nodes",
+          "description": "Total number of nodes"
+        },
+        "completed_nodes": {
+          "type": "integer",
+          "title": "Completed Nodes",
+          "description": "Number of completed nodes"
+        },
+        "failed_nodes": {
+          "type": "integer",
+          "title": "Failed Nodes",
+          "description": "Number of failed nodes"
+        },
+        "progress_percentage": {
+          "type": "integer",
+          "title": "Progress Percentage",
+          "description": "Completion percentage"
+        },
+        "error_message": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Error Message",
+          "description": "Error message if failed"
+        },
+        "error_details": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Error Details",
+          "description": "Detailed error information"
+        },
+        "started_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Started By",
+          "description": "User who started execution"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Created At",
+          "description": "Creation timestamp"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Updated At",
+          "description": "Last update timestamp"
+        },
+        "node_executions": {
+          "items": {
+            "$ref": "#/components/schemas/NodeExecutionResponse"
+          },
+          "type": "array",
+          "title": "Node Executions",
+          "description": "Individual node executions"
+        }
+      },
+      "type": "object",
+      "required": [
+        "id",
+        "execution_id",
+        "workflow_id",
+        "tenant_id",
+        "status",
+        "trigger_type",
+        "trigger_data",
+        "inputs",
+        "total_nodes",
+        "completed_nodes",
+        "failed_nodes",
+        "progress_percentage",
+        "created_at",
+        "updated_at"
+      ],
+      "title": "ExecutionResponse",
+      "description": "Response model for execution data"
+    },
+    "ExecutionStartRequest": {
+      "properties": {
+        "workflow_id": {
+          "type": "string",
+          "title": "Workflow Id"
+        },
+        "inputs": {
+          "additionalProperties": true,
+          "type": "object",
+          "title": "Inputs"
+        },
+        "trigger_type": {
+          "type": "string",
+          "title": "Trigger Type",
+          "default": "manual"
+        }
+      },
+      "type": "object",
+      "required": ["workflow_id"],
+      "title": "ExecutionStartRequest",
+      "description": "Request model for starting an execution"
+    },
+    "ExecutionStatsResponse": {
+      "properties": {
+        "total_executions": {
+          "type": "integer",
+          "title": "Total Executions",
+          "description": "Total executions"
+        },
+        "running_executions": {
+          "type": "integer",
+          "title": "Running Executions",
+          "description": "Currently running executions"
+        },
+        "completed_executions": {
+          "type": "integer",
+          "title": "Completed Executions",
+          "description": "Completed executions"
+        },
+        "failed_executions": {
+          "type": "integer",
+          "title": "Failed Executions",
+          "description": "Failed executions"
+        },
+        "average_duration_seconds": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Average Duration Seconds",
+          "description": "Average execution duration"
+        },
+        "success_rate_percentage": {
+          "type": "number",
+          "title": "Success Rate Percentage",
+          "description": "Success rate percentage"
+        },
+        "executions_last_24h": {
+          "type": "integer",
+          "title": "Executions Last 24H",
+          "description": "Executions in last 24 hours"
+        },
+        "executions_last_7d": {
+          "type": "integer",
+          "title": "Executions Last 7D",
+          "description": "Executions in last 7 days"
+        },
+        "total_cpu_hours": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Total Cpu Hours",
+          "description": "Total CPU hours consumed"
+        },
+        "peak_memory_usage_mb": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Peak Memory Usage Mb",
+          "description": "Peak memory usage"
+        }
+      },
+      "type": "object",
+      "required": [
+        "total_executions",
+        "running_executions",
+        "completed_executions",
+        "failed_executions",
+        "success_rate_percentage",
+        "executions_last_24h",
+        "executions_last_7d"
+      ],
+      "title": "ExecutionStatsResponse",
+      "description": "Response model for execution statistics"
+    },
+    "ExportRequest": {
+      "properties": {
+        "format": {
+          "type": "string",
+          "title": "Format",
+          "description": "Export format: python or yaml"
+        }
+      },
+      "type": "object",
+      "required": ["format"],
+      "title": "ExportRequest",
+      "description": "Export request (simplified for frontend compatibility)"
+    },
+    "ExportResponse": {
+      "properties": {
+        "format": {
+          "type": "string",
+          "title": "Format",
+          "description": "The export format used"
+        },
+        "content": {
+          "type": "string",
+          "title": "Content",
+          "description": "Generated code/configuration content"
+        },
+        "filename": {
+          "type": "string",
+          "title": "Filename",
+          "description": "Suggested filename for download"
+        }
+      },
+      "type": "object",
+      "required": ["format", "content", "filename"],
+      "title": "ExportResponse",
+      "description": "Simplified export response matching frontend expectations exactly\n\nFrontend expects:\n- format: \"python\" | \"yaml\"\n- content: string\n- filename: string"
+    },
+    "GuardrailsHealthResponse": {
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "title": "Enabled"
+        },
+        "development_mode": {
+          "type": "boolean",
+          "title": "Development Mode"
+        },
+        "strict_mode": {
+          "type": "boolean",
+          "title": "Strict Mode"
+        },
+        "services": {
+          "additionalProperties": true,
+          "type": "object",
+          "title": "Services"
+        },
+        "total_services": {
+          "type": "integer",
+          "title": "Total Services"
+        },
+        "active_services": {
+          "type": "integer",
+          "title": "Active Services"
+        }
+      },
+      "type": "object",
+      "required": [
+        "enabled",
+        "development_mode",
+        "strict_mode",
+        "services",
+        "total_services",
+        "active_services"
+      ],
+      "title": "GuardrailsHealthResponse",
+      "description": "Guardrails system health response"
+    },
+    "GuardrailsTestRequest": {
+      "properties": {
+        "message": {
+          "type": "string",
+          "title": "Message"
+        },
+        "context": {
+          "additionalProperties": true,
+          "type": "object",
+          "title": "Context",
+          "default": {}
+        },
+        "session_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Session Id",
+          "default": "test_session"
+        },
+        "workflow_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Workflow Id"
+        },
+        "tenant_id": {
+          "type": "string",
+          "title": "Tenant Id",
+          "default": "default"
+        }
+      },
+      "type": "object",
+      "required": ["message"],
+      "title": "GuardrailsTestRequest",
+      "description": "Request for testing guardrails validation"
+    },
+    "GuardrailsTestResponse": {
+      "properties": {
+        "message": {
+          "type": "string",
+          "title": "Message"
+        },
+        "validation_status": {
+          "type": "string",
+          "title": "Validation Status"
+        },
+        "should_proceed": {
+          "type": "boolean",
+          "title": "Should Proceed"
+        },
+        "confidence": {
+          "type": "number",
+          "title": "Confidence"
+        },
+        "guidance_message": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Guidance Message"
+        },
+        "suggestions": {
+          "items": {},
+          "type": "array",
+          "title": "Suggestions",
+          "default": []
+        },
+        "warnings": {
+          "items": {},
+          "type": "array",
+          "title": "Warnings",
+          "default": []
+        },
+        "safety_violations": {
+          "items": {},
+          "type": "array",
+          "title": "Safety Violations",
+          "default": []
+        },
+        "policy_violations": {
+          "items": {},
+          "type": "array",
+          "title": "Policy Violations",
+          "default": []
+        },
+        "audit_event_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Audit Event Id"
+        }
+      },
+      "type": "object",
+      "required": [
+        "message",
+        "validation_status",
+        "should_proceed",
+        "confidence"
+      ],
+      "title": "GuardrailsTestResponse",
+      "description": "Response for guardrails validation test"
+    },
+    "HTTPValidationError": {
+      "properties": {
+        "detail": {
+          "items": {
+            "$ref": "#/components/schemas/ValidationError"
+          },
+          "type": "array",
+          "title": "Detail"
+        }
+      },
+      "type": "object",
+      "title": "HTTPValidationError"
+    },
+    "LoginRequest": {
+      "properties": {
+        "username": {
+          "type": "string",
+          "title": "Username"
+        },
+        "password": {
+          "type": "string",
+          "title": "Password"
+        },
+        "tenant_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Tenant Id"
+        }
+      },
+      "type": "object",
+      "required": ["username", "password"],
+      "title": "LoginRequest",
+      "description": "Login request model"
+    },
+    "LoginResponse": {
+      "properties": {
+        "session_id": {
+          "type": "string",
+          "title": "Session Id"
+        },
+        "access_token": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Access Token"
+        },
+        "refresh_token": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Refresh Token"
+        },
+        "token_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Token Type"
+        },
+        "expires_in": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Expires In"
+        },
+        "user_context": {
+          "additionalProperties": true,
+          "type": "object",
+          "title": "User Context"
+        }
+      },
+      "type": "object",
+      "required": ["session_id", "user_context"],
+      "title": "LoginResponse",
+      "description": "Login response model"
+    },
+    "NodeCategoryResponse": {
+      "properties": {
+        "category": {
+          "type": "string",
+          "title": "Category",
+          "description": "Category identifier"
+        },
+        "name": {
+          "type": "string",
+          "title": "Name",
+          "description": "Human-readable category name"
+        },
+        "description": {
+          "type": "string",
+          "title": "Description",
+          "description": "Category description"
+        },
+        "icon": {
+          "type": "string",
+          "title": "Icon",
+          "description": "Category icon"
+        },
+        "node_count": {
+          "type": "integer",
+          "title": "Node Count",
+          "description": "Number of nodes in category"
+        }
+      },
+      "type": "object",
+      "required": ["category", "name", "description", "icon", "node_count"],
+      "title": "NodeCategoryResponse",
+      "description": "Response model for node category information"
+    },
+    "NodeExecutionResponse": {
+      "properties": {
+        "id": {
+          "type": "string",
+          "title": "Id",
+          "description": "Node execution ID"
+        },
+        "node_id": {
+          "type": "string",
+          "title": "Node Id",
+          "description": "Node ID within workflow"
+        },
+        "node_type": {
+          "type": "string",
+          "title": "Node Type",
+          "description": "Type of node"
+        },
+        "status": {
+          "type": "string",
+          "title": "Status",
+          "description": "Node execution status"
+        },
+        "started_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Started At",
+          "description": "Start timestamp"
+        },
+        "completed_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Completed At",
+          "description": "Completion timestamp"
+        },
+        "duration_seconds": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Duration Seconds",
+          "description": "Execution duration in seconds"
+        },
+        "inputs": {
+          "additionalProperties": true,
+          "type": "object",
+          "title": "Inputs",
+          "description": "Node input data"
+        },
+        "outputs": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Outputs",
+          "description": "Node output data"
+        },
+        "error_message": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Error Message",
+          "description": "Error message if failed"
+        },
+        "error_details": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Error Details",
+          "description": "Detailed error information"
+        },
+        "retry_count": {
+          "type": "integer",
+          "title": "Retry Count",
+          "description": "Number of retry attempts"
+        },
+        "memory_usage_mb": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Memory Usage Mb",
+          "description": "Memory usage in MB"
+        },
+        "cpu_time_seconds": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Cpu Time Seconds",
+          "description": "CPU time in seconds"
+        }
+      },
+      "type": "object",
+      "required": [
+        "id",
+        "node_id",
+        "node_type",
+        "status",
+        "inputs",
+        "retry_count"
+      ],
+      "title": "NodeExecutionResponse",
+      "description": "Response model for node execution data"
+    },
+    "NodeParameterSchema": {
+      "properties": {
+        "name": {
+          "type": "string",
+          "title": "Name",
+          "description": "Parameter name"
+        },
+        "type": {
+          "type": "string",
+          "title": "Type",
+          "description": "Parameter data type"
+        },
+        "description": {
+          "type": "string",
+          "title": "Description",
+          "description": "Parameter description"
+        },
+        "required": {
+          "type": "boolean",
+          "title": "Required",
+          "description": "Whether parameter is required",
+          "default": false
+        },
+        "default": {
+          "anyOf": [
+            {},
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Default",
+          "description": "Default value"
+        },
+        "options": {
+          "anyOf": [
+            {
+              "items": {},
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Options",
+          "description": "Valid options for enum-type parameters"
+        }
+      },
+      "type": "object",
+      "required": ["name", "type", "description"],
+      "title": "NodeParameterSchema",
+      "description": "Schema for node parameter definition"
+    },
+    "NodeSchema": {
+      "properties": {
+        "parameters": {
+          "items": {
+            "$ref": "#/components/schemas/NodeParameterSchema"
+          },
+          "type": "array",
+          "title": "Parameters",
+          "description": "Node parameters"
+        },
+        "inputs": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "title": "Inputs",
+          "description": "Input port names"
+        },
+        "outputs": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "title": "Outputs",
+          "description": "Output port names"
+        }
+      },
+      "type": "object",
+      "title": "NodeSchema",
+      "description": "Schema for node configuration"
+    },
+    "NodeTypeResponse": {
+      "properties": {
+        "node_type": {
+          "type": "string",
+          "title": "Node Type",
+          "description": "Node type identifier"
+        },
+        "name": {
+          "type": "string",
+          "title": "Name",
+          "description": "Human-readable node name"
+        },
+        "description": {
+          "type": "string",
+          "title": "Description",
+          "description": "Node description"
+        },
+        "category": {
+          "type": "string",
+          "title": "Category",
+          "description": "Node category"
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "title": "Tags",
+          "description": "Node tags"
+        },
+        "icon": {
+          "type": "string",
+          "title": "Icon",
+          "description": "Node icon",
+          "default": "⚙️"
+        },
+        "node_schema": {
+          "$ref": "#/components/schemas/NodeSchema",
+          "description": "Node configuration schema"
+        },
+        "version": {
+          "type": "string",
+          "title": "Version",
+          "description": "Node version",
+          "default": "1.0.0"
+        },
+        "is_deprecated": {
+          "type": "boolean",
+          "title": "Is Deprecated",
+          "description": "Whether node is deprecated",
+          "default": false
+        },
+        "is_custom": {
+          "type": "boolean",
+          "title": "Is Custom",
+          "description": "Whether this is a custom user-created node",
+          "default": false
+        }
+      },
+      "type": "object",
+      "required": [
+        "node_type",
+        "name",
+        "description",
+        "category",
+        "node_schema"
+      ],
+      "title": "NodeTypeResponse",
+      "description": "Response model for node type information"
+    },
+    "NodeTypesResponse": {
+      "properties": {
+        "categories": {
+          "items": {
+            "$ref": "#/components/schemas/NodeCategoryResponse"
+          },
+          "type": "array",
+          "title": "Categories",
+          "description": "Node categories"
+        },
+        "nodes": {
+          "items": {
+            "$ref": "#/components/schemas/NodeTypeResponse"
+          },
+          "type": "array",
+          "title": "Nodes",
+          "description": "All available nodes"
+        },
+        "total_nodes": {
+          "type": "integer",
+          "title": "Total Nodes",
+          "description": "Total number of available nodes"
+        },
+        "total_categories": {
+          "type": "integer",
+          "title": "Total Categories",
+          "description": "Total number of categories"
+        }
+      },
+      "type": "object",
+      "required": ["categories", "nodes", "total_nodes", "total_categories"],
+      "title": "NodeTypesResponse",
+      "description": "Response model for node types listing"
+    },
+    "RegisterRequest": {
+      "properties": {
+        "username": {
+          "type": "string",
+          "title": "Username"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "title": "Email"
+        },
+        "password": {
+          "type": "string",
+          "title": "Password"
+        },
+        "confirm_password": {
+          "type": "string",
+          "title": "Confirm Password"
+        },
+        "first_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "First Name"
+        },
+        "last_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Last Name"
+        },
+        "display_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Display Name"
+        }
+      },
+      "type": "object",
+      "required": ["username", "email", "password", "confirm_password"],
+      "title": "RegisterRequest",
+      "description": "User registration request"
+    },
+    "RegisterResponse": {
+      "properties": {
+        "message": {
+          "type": "string",
+          "title": "Message"
+        },
+        "user_id": {
+          "type": "string",
+          "title": "User Id"
+        },
+        "username": {
+          "type": "string",
+          "title": "Username"
+        },
+        "email": {
+          "type": "string",
+          "title": "Email"
+        },
+        "session_id": {
+          "type": "string",
+          "title": "Session Id"
+        },
+        "access_token": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Access Token"
+        },
+        "refresh_token": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Refresh Token"
+        }
+      },
+      "type": "object",
+      "required": ["message", "user_id", "username", "email", "session_id"],
+      "title": "RegisterResponse",
+      "description": "Registration response"
+    },
+    "SessionModeRequest": {
+      "properties": {
+        "mode": {
+          "type": "string",
+          "title": "Mode",
+          "description": "Session mode: auto_accept, plan, normal"
+        }
+      },
+      "type": "object",
+      "required": ["mode"],
+      "title": "SessionModeRequest",
+      "description": "Request model for setting session mode"
+    },
+    "SimpleTemplateListResponse": {
+      "properties": {
+        "templates": {
+          "items": {
+            "$ref": "#/components/schemas/SimpleTemplateResponse"
+          },
+          "type": "array",
+          "title": "Templates",
+          "description": "List of templates"
+        },
+        "total": {
+          "type": "integer",
+          "title": "Total",
+          "description": "Total number of templates"
+        },
+        "page": {
+          "type": "integer",
+          "title": "Page",
+          "description": "Current page"
+        },
+        "pages": {
+          "type": "integer",
+          "title": "Pages",
+          "description": "Total pages"
+        }
+      },
+      "type": "object",
+      "required": ["templates", "total", "page", "pages"],
+      "title": "SimpleTemplateListResponse",
+      "description": "Simplified template list response for MVP"
+    },
+    "SimpleTemplateResponse": {
+      "properties": {
+        "id": {
+          "type": "string",
+          "title": "Id",
+          "description": "Template ID"
+        },
+        "name": {
+          "type": "string",
+          "title": "Name",
+          "description": "Template name"
+        },
+        "description": {
+          "type": "string",
+          "title": "Description",
+          "description": "Template description"
+        },
+        "category": {
+          "type": "string",
+          "title": "Category",
+          "description": "Template category"
+        },
+        "difficulty": {
+          "type": "string",
+          "title": "Difficulty",
+          "description": "Difficulty level"
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "title": "Tags",
+          "description": "Template tags"
+        },
+        "icon": {
+          "type": "string",
+          "title": "Icon",
+          "description": "Template icon",
+          "default": "📄"
+        },
+        "node_count": {
+          "type": "integer",
+          "title": "Node Count",
+          "description": "Number of nodes"
+        },
+        "connection_count": {
+          "type": "integer",
+          "title": "Connection Count",
+          "description": "Number of connections"
+        },
+        "usage_count": {
+          "type": "integer",
+          "title": "Usage Count",
+          "description": "Usage count",
+          "default": 0
+        },
+        "rating": {
+          "type": "number",
+          "title": "Rating",
+          "description": "Average rating",
+          "default": 4.5
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Created At",
+          "description": "Creation timestamp"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Updated At",
+          "description": "Last update timestamp"
+        },
+        "created_by": {
+          "type": "string",
+          "title": "Created By",
+          "description": "Creator",
+          "default": "system"
+        },
+        "is_official": {
+          "type": "boolean",
+          "title": "Is Official",
+          "description": "Official template",
+          "default": true
+        },
+        "definition": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Definition",
+          "description": "Workflow definition"
+        },
+        "parameters": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Parameters",
+          "description": "Template parameters"
+        },
+        "documentation": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Documentation",
+          "description": "Template documentation"
+        }
+      },
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "description",
+        "category",
+        "difficulty",
+        "node_count",
+        "connection_count",
+        "created_at",
+        "updated_at"
+      ],
+      "title": "SimpleTemplateResponse",
+      "description": "Simplified template response for MVP"
+    },
+    "StreamingChatRequest": {
+      "properties": {
+        "message": {
+          "type": "string",
+          "title": "Message",
+          "description": "The user's chat message"
+        },
+        "session_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Session Id",
+          "description": "Session ID for context"
+        },
+        "context": {
+          "additionalProperties": true,
+          "type": "object",
+          "title": "Context",
+          "description": "Additional context data"
+        },
+        "provider_config": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Provider Config",
+          "description": "Override provider configuration"
+        }
+      },
+      "type": "object",
+      "required": ["message"],
+      "title": "StreamingChatRequest",
+      "description": "Request model for streaming chat"
+    },
+    "TokenRefreshRequest": {
+      "properties": {
+        "refresh_token": {
+          "type": "string",
+          "title": "Refresh Token"
+        }
+      },
+      "type": "object",
+      "required": ["refresh_token"],
+      "title": "TokenRefreshRequest",
+      "description": "Token refresh request model"
+    },
+    "TokenRefreshResponse": {
+      "properties": {
+        "access_token": {
+          "type": "string",
+          "title": "Access Token"
+        },
+        "refresh_token": {
+          "type": "string",
+          "title": "Refresh Token"
+        },
+        "token_type": {
+          "type": "string",
+          "title": "Token Type"
+        },
+        "expires_in": {
+          "type": "integer",
+          "title": "Expires In"
+        }
+      },
+      "type": "object",
+      "required": ["access_token", "refresh_token", "token_type", "expires_in"],
+      "title": "TokenRefreshResponse",
+      "description": "Token refresh response model"
+    },
+    "UserCreate": {
+      "properties": {
+        "username": {
+          "type": "string",
+          "title": "Username"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "title": "Email"
+        },
+        "password": {
+          "type": "string",
+          "title": "Password"
+        },
+        "first_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "First Name"
+        },
+        "last_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Last Name"
+        },
+        "display_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Display Name"
+        },
+        "role": {
+          "$ref": "#/components/schemas/UserRole",
+          "default": "developer"
+        },
+        "is_active": {
+          "type": "boolean",
+          "title": "Is Active",
+          "default": true
+        }
+      },
+      "type": "object",
+      "required": ["username", "email", "password"],
+      "title": "UserCreate",
+      "description": "User creation request"
+    },
+    "UserListResponse": {
+      "properties": {
+        "users": {
+          "items": {
+            "$ref": "#/components/schemas/UserResponse"
+          },
+          "type": "array",
+          "title": "Users"
+        },
+        "total": {
+          "type": "integer",
+          "title": "Total"
+        },
+        "page": {
+          "type": "integer",
+          "title": "Page"
+        },
+        "page_size": {
+          "type": "integer",
+          "title": "Page Size"
+        }
+      },
+      "type": "object",
+      "required": ["users", "total", "page", "page_size"],
+      "title": "UserListResponse",
+      "description": "User list response"
+    },
+    "UserResponse": {
+      "properties": {
+        "id": {
+          "type": "string",
+          "title": "Id"
+        },
+        "username": {
+          "type": "string",
+          "title": "Username"
+        },
+        "email": {
+          "type": "string",
+          "title": "Email"
+        },
+        "first_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "First Name"
+        },
+        "last_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Last Name"
+        },
+        "display_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Display Name"
+        },
+        "role": {
+          "type": "string",
+          "title": "Role"
+        },
+        "is_active": {
+          "type": "boolean",
+          "title": "Is Active"
+        },
+        "is_email_verified": {
+          "type": "boolean",
+          "title": "Is Email Verified"
+        },
+        "permissions": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "title": "Permissions"
+        },
+        "tenant_id": {
+          "type": "string",
+          "title": "Tenant Id"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Created At"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Updated At"
+        }
+      },
+      "type": "object",
+      "required": [
+        "id",
+        "username",
+        "email",
+        "first_name",
+        "last_name",
+        "display_name",
+        "role",
+        "is_active",
+        "is_email_verified",
+        "permissions",
+        "tenant_id",
+        "created_at",
+        "updated_at"
+      ],
+      "title": "UserResponse",
+      "description": "User response"
+    },
+    "UserRole": {
+      "type": "string",
+      "enum": [
+        "super_admin",
+        "tenant_admin",
+        "workflow_admin",
+        "developer",
+        "analyst",
+        "viewer"
+      ],
+      "title": "UserRole",
+      "description": "User role enumeration"
+    },
+    "UserUpdate": {
+      "properties": {
+        "email": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "email"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Email"
+        },
+        "first_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "First Name"
+        },
+        "last_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Last Name"
+        },
+        "display_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Display Name"
+        },
+        "role": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/UserRole"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "is_active": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Is Active"
+        },
+        "permissions": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Permissions"
+        }
+      },
+      "type": "object",
+      "title": "UserUpdate",
+      "description": "User update request"
+    },
+    "ValidationError": {
+      "properties": {
+        "loc": {
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "type": "array",
+          "title": "Location"
+        },
+        "msg": {
+          "type": "string",
+          "title": "Message"
+        },
+        "type": {
+          "type": "string",
+          "title": "Error Type"
+        }
+      },
+      "type": "object",
+      "required": ["loc", "msg", "type"],
+      "title": "ValidationError"
+    },
+    "WorkflowResponse": {
+      "properties": {
+        "id": {
+          "type": "string",
+          "title": "Id",
+          "description": "Workflow ID"
+        },
+        "name": {
+          "type": "string",
+          "title": "Name",
+          "description": "Workflow name"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Description",
+          "description": "Workflow description"
+        },
+        "tenant_id": {
+          "type": "string",
+          "title": "Tenant Id",
+          "description": "Tenant ID"
+        },
+        "definition": {
+          "additionalProperties": true,
+          "type": "object",
+          "title": "Definition",
+          "description": "Workflow definition"
+        },
+        "layout": {
+          "additionalProperties": true,
+          "type": "object",
+          "title": "Layout",
+          "description": "Visual layout"
+        },
+        "version": {
+          "type": "string",
+          "title": "Version",
+          "description": "Workflow version"
+        },
+        "status": {
+          "type": "string",
+          "title": "Status",
+          "description": "Workflow status"
+        },
+        "is_template": {
+          "type": "boolean",
+          "title": "Is Template",
+          "description": "Whether this is a template"
+        },
+        "template_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Template Id",
+          "description": "Template ID"
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "title": "Tags",
+          "description": "Workflow tags"
+        },
+        "execution_count": {
+          "type": "integer",
+          "title": "Execution Count",
+          "description": "Number of times executed"
+        },
+        "last_executed_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Last Executed At",
+          "description": "Last execution timestamp"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Created At",
+          "description": "Creation timestamp"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Updated At",
+          "description": "Last update timestamp"
+        },
+        "created_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Created By",
+          "description": "Creator user ID"
+        },
+        "updated_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Updated By",
+          "description": "Last updater user ID"
+        },
+        "node_count": {
+          "type": "integer",
+          "title": "Node Count",
+          "description": "Number of nodes in workflow"
+        },
+        "connection_count": {
+          "type": "integer",
+          "title": "Connection Count",
+          "description": "Number of connections in workflow"
+        }
+      },
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "tenant_id",
+        "definition",
+        "layout",
+        "version",
+        "status",
+        "is_template",
+        "tags",
+        "execution_count",
+        "created_at",
+        "updated_at",
+        "node_count",
+        "connection_count"
+      ],
+      "title": "WorkflowResponse",
+      "description": "Response model for workflow data"
+    },
+    "WorkflowStatus": {
+      "type": "string",
+      "enum": ["draft", "active", "inactive", "archived", "deprecated"],
+      "title": "WorkflowStatus",
+      "description": "Workflow status enumeration"
+    },
+    "WorkflowUpdate": {
+      "properties": {
+        "action": {
+          "type": "string",
+          "title": "Action",
+          "description": "Action performed: created, modified"
+        },
+        "workflow_id": {
+          "type": "string",
+          "title": "Workflow Id",
+          "description": "Workflow identifier"
+        },
+        "config": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Config",
+          "description": "For creation - full config"
+        },
+        "modifications": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Modifications",
+          "description": "For modification - changes"
+        }
+      },
+      "type": "object",
+      "required": ["action", "workflow_id"],
+      "title": "WorkflowUpdate",
+      "description": "Workflow update information (simplified for frontend compatibility)"
+    },
+    "WorkflowValidationResponse": {
+      "properties": {
+        "is_valid": {
+          "type": "boolean",
+          "title": "Is Valid",
+          "description": "Whether workflow is valid"
+        },
+        "errors": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "title": "Errors",
+          "description": "List of validation errors"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "title": "Warnings",
+          "description": "List of validation warnings"
+        }
+      },
+      "type": "object",
+      "required": ["is_valid", "errors"],
+      "title": "WorkflowValidationResponse",
+      "description": "Response model for workflow validation"
+    }
+  }
+}

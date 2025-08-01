@@ -1,0 +1,318 @@
+{
+  "endpoints": [
+    {
+      "/api/chat/": {
+        "post": {
+          "tags": ["chat", "chat"],
+          "summary": "Send Chat Message",
+          "description": "Send a message to the AI assistant and receive an intelligent response.\n\nThis endpoint uses Claude for AI chat assistance and ensures:\n- Workflows are generated in frontend-compatible format\n- All LLMAgentNodes use OpenAI GPT-4o-mini\n- Custom nodes are created in user sandboxes\n- Direct integration with Studio database",
+          "operationId": "send_chat_message_api_chat__post",
+          "parameters": [
+            {
+              "name": "session_id",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Session ID for context",
+                "title": "Session Id"
+              },
+              "description": "Session ID for context"
+            }
+          ],
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChatRequest"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ChatResponse"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/chat/sessions": {
+        "post": {
+          "tags": ["chat", "chat"],
+          "summary": "Create Chat Session",
+          "description": "Create a new chat session with enhanced capabilities.\n\nGoes beyond requirements by providing:\n- Extended session management\n- Capability discovery\n- Multi-session support\n- Session analytics",
+          "operationId": "create_chat_session_api_chat_sessions_post",
+          "parameters": [
+            {
+              "name": "user_id",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "User identifier",
+                "title": "User Id"
+              },
+              "description": "User identifier"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ChatSessionResponse"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/chat/history/{session_id}": {
+        "get": {
+          "tags": ["chat", "chat"],
+          "summary": "Get Chat History",
+          "description": "Retrieve chat history with advanced analytics.\n\nExceeds requirements by providing:\n- Full conversation replay\n- Intent analysis over time\n- Workflow evolution tracking\n- Performance metrics\n- Learning insights",
+          "operationId": "get_chat_history_api_chat_history__session_id__get",
+          "parameters": [
+            {
+              "name": "session_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Session Id"
+              }
+            },
+            {
+              "name": "include_analytics",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "boolean",
+                "description": "Include conversation analytics",
+                "default": true,
+                "title": "Include Analytics"
+              },
+              "description": "Include conversation analytics"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ChatHistoryResponse"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/chat/feedback": {
+        "post": {
+          "tags": ["chat", "chat"],
+          "summary": "Submit Feedback",
+          "description": "Submit feedback for continuous improvement.\n\nAdvanced feature for:\n- Model improvement\n- Response quality tracking\n- User satisfaction metrics",
+          "operationId": "submit_feedback_api_chat_feedback_post",
+          "parameters": [
+            {
+              "name": "session_id",
+              "in": "query",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Session ID",
+                "title": "Session Id"
+              },
+              "description": "Session ID"
+            },
+            {
+              "name": "message_id",
+              "in": "query",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Message ID",
+                "title": "Message Id"
+              },
+              "description": "Message ID"
+            },
+            {
+              "name": "rating",
+              "in": "query",
+              "required": true,
+              "schema": {
+                "type": "integer",
+                "maximum": 5,
+                "minimum": 1,
+                "description": "Rating 1-5",
+                "title": "Rating"
+              },
+              "description": "Rating 1-5"
+            },
+            {
+              "name": "feedback",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Optional text feedback",
+                "title": "Feedback"
+              },
+              "description": "Optional text feedback"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {}
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/chat/suggestions": {
+        "get": {
+          "tags": ["chat", "chat"],
+          "summary": "Get Suggestions",
+          "description": "Get intelligent suggestions based on context.\n\nAdvanced feature providing:\n- Context-aware suggestions\n- Common next steps\n- Best practices\n- Performance optimizations",
+          "operationId": "get_suggestions_api_chat_suggestions_get",
+          "parameters": [
+            {
+              "name": "session_id",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Session ID for context",
+                "title": "Session Id"
+              },
+              "description": "Session ID for context"
+            },
+            {
+              "name": "workflow_id",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Workflow ID for context",
+                "title": "Workflow Id"
+              },
+              "description": "Workflow ID for context"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {}
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,872 @@
+{
+  "endpoints": [
+    {
+      "/api/nodes/types": {
+        "get": {
+          "tags": ["nodes", "nodes"],
+          "summary": "Get Node Types Array",
+          "description": "Get all available node types as a simple array.\n\nReturns a flat array of nodes for frontend compatibility.\nEach node includes: name, category, description, inputs, outputs.",
+          "operationId": "get_node_types_array_api_nodes_types_get",
+          "parameters": [
+            {
+              "name": "category",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Filter by category",
+                "title": "Category"
+              },
+              "description": "Filter by category"
+            },
+            {
+              "name": "include_deprecated",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "boolean",
+                "description": "Include deprecated nodes",
+                "default": false,
+                "title": "Include Deprecated"
+              },
+              "description": "Include deprecated nodes"
+            },
+            {
+              "name": "search",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Search nodes by name or description",
+                "title": "Search"
+              },
+              "description": "Search nodes by name or description"
+            },
+            {
+              "name": "include_custom",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "boolean",
+                "description": "Include custom user-created nodes",
+                "default": true,
+                "title": "Include Custom"
+              },
+              "description": "Include custom user-created nodes"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": true
+                    },
+                    "title": "Response Get Node Types Array Api Nodes Types Get"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/nodes/types/full": {
+        "get": {
+          "tags": ["nodes", "nodes"],
+          "summary": "Get Node Types Full",
+          "description": "Get all available node types organized by category.\n\nReturns comprehensive information about all 98+ specialized nodes\navailable in the Kailash SDK, including their schemas and metadata.",
+          "operationId": "get_node_types_full_api_nodes_types_full_get",
+          "parameters": [
+            {
+              "name": "category",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Filter by category",
+                "title": "Category"
+              },
+              "description": "Filter by category"
+            },
+            {
+              "name": "include_deprecated",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "boolean",
+                "description": "Include deprecated nodes",
+                "default": false,
+                "title": "Include Deprecated"
+              },
+              "description": "Include deprecated nodes"
+            },
+            {
+              "name": "search",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Search nodes by name or description",
+                "title": "Search"
+              },
+              "description": "Search nodes by name or description"
+            },
+            {
+              "name": "include_custom",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "boolean",
+                "description": "Include custom user-created nodes",
+                "default": true,
+                "title": "Include Custom"
+              },
+              "description": "Include custom user-created nodes"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/NodeTypesResponse"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/nodes/types/{node_type}": {
+        "get": {
+          "tags": ["nodes", "nodes"],
+          "summary": "Get Node Type Details",
+          "description": "Get detailed information about a specific node type.\n\nReturns the complete schema, configuration options, and metadata\nfor the specified node type.",
+          "operationId": "get_node_type_details_api_nodes_types__node_type__get",
+          "parameters": [
+            {
+              "name": "node_type",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Node type identifier",
+                "title": "Node Type"
+              },
+              "description": "Node type identifier"
+            },
+            {
+              "name": "session_id",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Session ID for authentication",
+                "title": "Session Id"
+              },
+              "description": "Session ID for authentication"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/NodeTypeResponse"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/nodes/categories": {
+        "get": {
+          "tags": ["nodes", "nodes"],
+          "summary": "Get Node Categories",
+          "description": "Get all node categories with their node counts.\n\nReturns organized categories of the 98+ specialized nodes available\nin the Kailash SDK.",
+          "operationId": "get_node_categories_api_nodes_categories_get",
+          "parameters": [
+            {
+              "name": "include_empty",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "boolean",
+                "description": "Include categories with no nodes",
+                "default": false,
+                "title": "Include Empty"
+              },
+              "description": "Include categories with no nodes"
+            },
+            {
+              "name": "session_id",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Session ID for authentication",
+                "title": "Session Id"
+              },
+              "description": "Session ID for authentication"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/NodeCategoryResponse"
+                    },
+                    "title": "Response Get Node Categories Api Nodes Categories Get"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/nodes/search": {
+        "get": {
+          "tags": ["nodes", "nodes"],
+          "summary": "Search Nodes",
+          "description": "Search for nodes by name, description, or tags.\n\nProvides search capabilities across all available nodes\nwith relevance scoring and filtering options.",
+          "operationId": "search_nodes_api_nodes_search_get",
+          "parameters": [
+            {
+              "name": "q",
+              "in": "query",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Search query",
+                "title": "Q"
+              },
+              "description": "Search query"
+            },
+            {
+              "name": "category",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Filter by category",
+                "title": "Category"
+              },
+              "description": "Filter by category"
+            },
+            {
+              "name": "limit",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "integer",
+                "maximum": 100,
+                "minimum": 1,
+                "description": "Maximum number of results",
+                "default": 20,
+                "title": "Limit"
+              },
+              "description": "Maximum number of results"
+            },
+            {
+              "name": "session_id",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Session ID for authentication",
+                "title": "Session Id"
+              },
+              "description": "Session ID for authentication"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/NodeTypeResponse"
+                    },
+                    "title": "Response Search Nodes Api Nodes Search Get"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/nodes/custom": {
+        "post": {
+          "tags": ["nodes"],
+          "summary": "Create custom node",
+          "description": "Create a new custom node with user-defined implementation",
+          "operationId": "create_custom_node_api_nodes_custom_post",
+          "parameters": [
+            {
+              "name": "session_id",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Session ID for authentication",
+                "title": "Session Id"
+              },
+              "description": "Session ID for authentication"
+            }
+          ],
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CustomNodeRequest"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "additionalProperties": true,
+                    "title": "Response Create Custom Node Api Nodes Custom Post"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "get": {
+          "tags": ["nodes"],
+          "summary": "List custom nodes",
+          "description": "Get list of custom nodes for the current tenant",
+          "operationId": "list_custom_nodes_api_nodes_custom_get",
+          "parameters": [
+            {
+              "name": "category",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Filter by category",
+                "title": "Category"
+              },
+              "description": "Filter by category"
+            },
+            {
+              "name": "created_by",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Filter by creator",
+                "title": "Created By"
+              },
+              "description": "Filter by creator"
+            },
+            {
+              "name": "search",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Search term",
+                "title": "Search"
+              },
+              "description": "Search term"
+            },
+            {
+              "name": "session_id",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Session ID for authentication",
+                "title": "Session Id"
+              },
+              "description": "Session ID for authentication"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": true
+                    },
+                    "title": "Response List Custom Nodes Api Nodes Custom Get"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/nodes/custom/{node_type}": {
+        "get": {
+          "tags": ["nodes"],
+          "summary": "Get custom node",
+          "description": "Get details of a specific custom node",
+          "operationId": "get_custom_node_api_nodes_custom__node_type__get",
+          "parameters": [
+            {
+              "name": "node_type",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Custom node type",
+                "title": "Node Type"
+              },
+              "description": "Custom node type"
+            },
+            {
+              "name": "session_id",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Session ID for authentication",
+                "title": "Session Id"
+              },
+              "description": "Session ID for authentication"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "additionalProperties": true,
+                    "title": "Response Get Custom Node Api Nodes Custom  Node Type  Get"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "put": {
+          "tags": ["nodes"],
+          "summary": "Update custom node",
+          "description": "Update an existing custom node",
+          "operationId": "update_custom_node_api_nodes_custom__node_type__put",
+          "parameters": [
+            {
+              "name": "node_type",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Custom node type",
+                "title": "Node Type"
+              },
+              "description": "Custom node type"
+            },
+            {
+              "name": "session_id",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Session ID for authentication",
+                "title": "Session Id"
+              },
+              "description": "Session ID for authentication"
+            }
+          ],
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CustomNodeRequest"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "additionalProperties": true,
+                    "title": "Response Update Custom Node Api Nodes Custom  Node Type  Put"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "delete": {
+          "tags": ["nodes"],
+          "summary": "Delete custom node",
+          "description": "Delete a custom node (soft delete)",
+          "operationId": "delete_custom_node_api_nodes_custom__node_type__delete",
+          "parameters": [
+            {
+              "name": "node_type",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Custom node type",
+                "title": "Node Type"
+              },
+              "description": "Custom node type"
+            },
+            {
+              "name": "session_id",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Session ID for authentication",
+                "title": "Session Id"
+              },
+              "description": "Session ID for authentication"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "string"
+                    },
+                    "title": "Response Delete Custom Node Api Nodes Custom  Node Type  Delete"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/nodes/custom/templates": {
+        "get": {
+          "tags": ["nodes"],
+          "summary": "Get custom node templates",
+          "description": "Get predefined templates for creating custom nodes",
+          "operationId": "get_custom_node_templates_api_nodes_custom_templates_get",
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": true,
+                    "type": "object",
+                    "title": "Response Get Custom Node Templates Api Nodes Custom Templates Get"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/nodes/custom/{node_type}/usage": {
+        "post": {
+          "tags": ["nodes"],
+          "summary": "Increment node usage",
+          "description": "Increment usage count for a custom node",
+          "operationId": "increment_custom_node_usage_api_nodes_custom__node_type__usage_post",
+          "parameters": [
+            {
+              "name": "node_type",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Custom node type",
+                "title": "Node Type"
+              },
+              "description": "Custom node type"
+            },
+            {
+              "name": "session_id",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Session ID for authentication",
+                "title": "Session Id"
+              },
+              "description": "Session ID for authentication"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "string"
+                    },
+                    "title": "Response Increment Custom Node Usage Api Nodes Custom  Node Type  Usage Post"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

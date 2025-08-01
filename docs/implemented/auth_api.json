@@ -1,0 +1,449 @@
+{
+  "endpoints": [
+    {
+      "/api/auth/register": {
+        "post": {
+          "tags": ["authentication", "registration"],
+          "summary": "Register",
+          "description": "Register a new user account\n\nCreates a new user with default developer permissions.\nAutomatically logs the user in after successful registration.",
+          "operationId": "register_api_auth_register_post",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RegisterRequest"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "201": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/RegisterResponse"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/auth/register/admin": {
+        "post": {
+          "tags": ["authentication", "registration"],
+          "summary": "Register Admin",
+          "description": "Register a new admin user account\n\nRequires admin secret key for security.\nCreates a user with full admin permissions.",
+          "operationId": "register_admin_api_auth_register_admin_post",
+          "parameters": [
+            {
+              "name": "admin_secret",
+              "in": "query",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Admin Secret"
+              }
+            }
+          ],
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RegisterRequest"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/RegisterResponse"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/auth/login": {
+        "post": {
+          "tags": ["authentication"],
+          "summary": "Login",
+          "description": "Login endpoint supporting both JWT and session authentication\n\nFor JWT mode: Returns access_token and refresh_token\nFor session mode: Returns session_id for query parameter auth\n\nUses Kailash SDK UserManagementNode for authentication",
+          "operationId": "login_api_auth_login_post",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoginRequest"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/LoginResponse"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/auth/login/oauth2": {
+        "post": {
+          "tags": ["authentication"],
+          "summary": "Login Oauth2",
+          "description": "OAuth2 compatible login endpoint for standard clients\n\nUses OAuth2PasswordRequestForm for compatibility with OAuth2 clients",
+          "operationId": "login_oauth2_api_auth_login_oauth2_post",
+          "requestBody": {
+            "content": {
+              "application/x-www-form-urlencoded": {
+                "schema": {
+                  "$ref": "#/components/schemas/Body_login_oauth2_api_auth_login_oauth2_post"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/LoginResponse"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/auth/logout": {
+        "post": {
+          "tags": ["authentication"],
+          "summary": "Logout",
+          "description": "Logout endpoint - invalidates current session/token",
+          "operationId": "logout_api_auth_logout_post",
+          "parameters": [
+            {
+              "name": "session_id",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Session ID for authentication",
+                "title": "Session Id"
+              },
+              "description": "Session ID for authentication"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "string"
+                    },
+                    "title": "Response Logout Api Auth Logout Post"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/auth/refresh": {
+        "post": {
+          "tags": ["authentication"],
+          "summary": "Refresh Token",
+          "description": "Refresh access token using refresh token\n\nOnly available when JWT authentication is enabled",
+          "operationId": "refresh_token_api_auth_refresh_post",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TokenRefreshRequest"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/TokenRefreshResponse"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/auth/me": {
+        "get": {
+          "tags": ["authentication"],
+          "summary": "Get Current User",
+          "description": "Get current user information",
+          "operationId": "get_current_user_api_auth_me_get",
+          "parameters": [
+            {
+              "name": "session_id",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Session ID for authentication",
+                "title": "Session Id"
+              },
+              "description": "Session ID for authentication"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "additionalProperties": true,
+                    "title": "Response Get Current User Api Auth Me Get"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/auth/sessions/stats": {
+        "get": {
+          "tags": ["authentication"],
+          "summary": "Get Sessions Stats",
+          "description": "Get session statistics (admin only)",
+          "operationId": "get_sessions_stats_api_auth_sessions_stats_get",
+          "parameters": [
+            {
+              "name": "session_id",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Session ID for authentication",
+                "title": "Session Id"
+              },
+              "description": "Session ID for authentication"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "additionalProperties": true,
+                    "title": "Response Get Sessions Stats Api Auth Sessions Stats Get"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/auth/session": {
+        "get": {
+          "tags": ["authentication"],
+          "summary": "Get Session",
+          "description": "Get current session information\n\nReturns session details and user context for the authenticated session",
+          "operationId": "get_session_api_auth_session_get",
+          "parameters": [
+            {
+              "name": "session_id",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Session ID for authentication",
+                "title": "Session Id"
+              },
+              "description": "Session ID for authentication"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "additionalProperties": true,
+                    "title": "Response Get Session Api Auth Session Get"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/auth/config": {
+        "get": {
+          "tags": ["authentication"],
+          "summary": "Get Auth Config",
+          "description": "Get authentication configuration\n\nUseful for frontend to know which auth mode is active",
+          "operationId": "get_auth_config_api_auth_config_get",
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": true,
+                    "type": "object",
+                    "title": "Response Get Auth Config Api Auth Config Get"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

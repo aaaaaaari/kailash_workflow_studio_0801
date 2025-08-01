@@ -1,0 +1,273 @@
+{
+  "endpoints": [
+    {
+      "/api/workflows/{workflow_id}/export": {
+        "post": {
+          "tags": ["export", "export"],
+          "summary": "Export Workflow",
+          "description": "Export workflow to various formats with advanced features.\n\nThis endpoint exceeds frontend requirements by providing:\n- Multiple export formats (Python, YAML, Jupyter, Docker, K8s, Terraform)\n- Intelligent code generation with best practices\n- Security scanning of exported code\n- Performance optimization suggestions\n- CI/CD integration (GitHub Actions, Jenkins, GitLab CI)\n- Documentation generation\n- Test suite generation\n- Containerization support\n- Infrastructure as Code templates",
+          "operationId": "export_workflow_api_workflows__workflow_id__export_post",
+          "parameters": [
+            {
+              "name": "workflow_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Workflow Id"
+              }
+            },
+            {
+              "name": "session_id",
+              "in": "query",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Session ID for workflow access",
+                "title": "Session Id"
+              },
+              "description": "Session ID for workflow access"
+            }
+          ],
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExportRequest"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ExportResponse"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/workflows/{workflow_id}/export/download": {
+        "post": {
+          "tags": ["export", "export"],
+          "summary": "Download Export",
+          "description": "Download exported workflow as a file.\n\nEnhanced feature for direct file download with proper MIME types.",
+          "operationId": "download_export_api_workflows__workflow_id__export_download_post",
+          "parameters": [
+            {
+              "name": "workflow_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Workflow Id"
+              }
+            },
+            {
+              "name": "session_id",
+              "in": "query",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Session ID for workflow access",
+                "title": "Session Id"
+              },
+              "description": "Session ID for workflow access"
+            }
+          ],
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExportRequest"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {}
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/workflows/bulk": {
+        "post": {
+          "tags": ["export", "export"],
+          "summary": "Bulk Export Workflows",
+          "description": "Export multiple workflows as a package.\n\nAdvanced feature for exporting workflow collections with:\n- Shared utility extraction\n- Package structure generation\n- Dependency management\n- Unified documentation",
+          "operationId": "bulk_export_workflows_api_workflows_bulk_post",
+          "parameters": [
+            {
+              "name": "session_id",
+              "in": "query",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Session ID",
+                "title": "Session Id"
+              },
+              "description": "Session ID"
+            }
+          ],
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BulkExportRequest"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "additionalProperties": true,
+                    "title": "Response Bulk Export Workflows Api Workflows Bulk Post"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/workflows/templates": {
+        "get": {
+          "tags": ["export", "export"],
+          "summary": "Get Export Templates",
+          "description": "Get available export templates.\n\nProvides pre-configured export templates for common use cases:\n- Microservice deployment\n- Serverless function\n- Data pipeline\n- ML model serving\n- API gateway",
+          "operationId": "get_export_templates_api_workflows_templates_get",
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "items": {
+                      "additionalProperties": true,
+                      "type": "object"
+                    },
+                    "type": "array",
+                    "title": "Response Get Export Templates Api Workflows Templates Get"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/workflows/preview": {
+        "post": {
+          "tags": ["export", "export"],
+          "summary": "Preview Export",
+          "description": "Preview export without generating full content.\n\nQuick preview showing:\n- File structure\n- Code outline\n- Estimated file sizes\n- Performance impact",
+          "operationId": "preview_export_api_workflows_preview_post",
+          "parameters": [
+            {
+              "name": "workflow_id",
+              "in": "query",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Workflow Id"
+              }
+            },
+            {
+              "name": "format",
+              "in": "query",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Export format to preview",
+                "title": "Format"
+              },
+              "description": "Export format to preview"
+            },
+            {
+              "name": "session_id",
+              "in": "query",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Session ID",
+                "title": "Session Id"
+              },
+              "description": "Session ID"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "additionalProperties": true,
+                    "title": "Response Preview Export Api Workflows Preview Post"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

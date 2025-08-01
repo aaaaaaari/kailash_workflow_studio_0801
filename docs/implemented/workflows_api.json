@@ -1,0 +1,851 @@
+{
+  "endpoints": [
+    {
+      "/api/workflows/": {
+        "get": {
+          "tags": ["workflows"],
+          "summary": "List workflows",
+          "description": "Get a paginated list of workflows with optional filtering and search",
+          "operationId": "list_workflows_api_workflows__get",
+          "parameters": [
+            {
+              "name": "page",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "Page number (1-based)",
+                "default": 1,
+                "title": "Page"
+              },
+              "description": "Page number (1-based)"
+            },
+            {
+              "name": "limit",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "integer",
+                "maximum": 100,
+                "minimum": 1,
+                "description": "Items per page",
+                "default": 50,
+                "title": "Limit"
+              },
+              "description": "Items per page"
+            },
+            {
+              "name": "status",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/WorkflowStatus"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Filter by workflow status",
+                "title": "Status"
+              },
+              "description": "Filter by workflow status"
+            },
+            {
+              "name": "search",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Search in workflow names and descriptions",
+                "title": "Search"
+              },
+              "description": "Search in workflow names and descriptions"
+            },
+            {
+              "name": "tags",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Filter by comma-separated tags",
+                "title": "Tags"
+              },
+              "description": "Filter by comma-separated tags"
+            },
+            {
+              "name": "created_by",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Filter by creator user ID",
+                "title": "Created By"
+              },
+              "description": "Filter by creator user ID"
+            },
+            {
+              "name": "tenant_id",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "description": "Tenant ID for multi-tenant isolation",
+                "default": "default",
+                "title": "Tenant Id"
+              },
+              "description": "Tenant ID for multi-tenant isolation"
+            },
+            {
+              "name": "session_id",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Session ID for authentication",
+                "title": "Session Id"
+              },
+              "description": "Session ID for authentication"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/WorkflowResponse"
+                    },
+                    "title": "Response List Workflows Api Workflows  Get"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "post": {
+          "tags": ["workflows"],
+          "summary": "Create workflow",
+          "description": "Create a new workflow with validation and AI-powered generation support",
+          "operationId": "create_workflow_api_workflows__post",
+          "parameters": [
+            {
+              "name": "tenant_id",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "description": "Tenant ID for multi-tenant isolation",
+                "default": "default",
+                "title": "Tenant Id"
+              },
+              "description": "Tenant ID for multi-tenant isolation"
+            },
+            {
+              "name": "session_id",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Session ID for authentication",
+                "title": "Session Id"
+              },
+              "description": "Session ID for authentication"
+            }
+          ],
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkflowCreateRequest"
+                }
+              }
+            }
+          },
+          "responses": {
+            "201": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/WorkflowResponse"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/workflows/{workflow_id}": {
+        "get": {
+          "tags": ["workflows"],
+          "summary": "Get workflow",
+          "description": "Retrieve a specific workflow by ID with execution status and metadata",
+          "operationId": "get_workflow_api_workflows__workflow_id__get",
+          "parameters": [
+            {
+              "name": "workflow_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Workflow Id"
+              }
+            },
+            {
+              "name": "include_executions",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "boolean",
+                "description": "Include recent execution information",
+                "default": false,
+                "title": "Include Executions"
+              },
+              "description": "Include recent execution information"
+            },
+            {
+              "name": "tenant_id",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "description": "Tenant ID for multi-tenant isolation",
+                "default": "default",
+                "title": "Tenant Id"
+              },
+              "description": "Tenant ID for multi-tenant isolation"
+            },
+            {
+              "name": "session_id",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Session ID for authentication",
+                "title": "Session Id"
+              },
+              "description": "Session ID for authentication"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/WorkflowResponse"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "put": {
+          "tags": ["workflows"],
+          "summary": "Update workflow",
+          "description": "Update an existing workflow with validation, versioning, and collaboration features",
+          "operationId": "update_workflow_api_workflows__workflow_id__put",
+          "parameters": [
+            {
+              "name": "workflow_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Workflow Id"
+              }
+            },
+            {
+              "name": "create_version",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "boolean",
+                "description": "Create new version instead of updating current",
+                "default": false,
+                "title": "Create Version"
+              },
+              "description": "Create new version instead of updating current"
+            },
+            {
+              "name": "tenant_id",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "description": "Tenant ID for multi-tenant isolation",
+                "default": "default",
+                "title": "Tenant Id"
+              },
+              "description": "Tenant ID for multi-tenant isolation"
+            },
+            {
+              "name": "session_id",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Session ID for authentication",
+                "title": "Session Id"
+              },
+              "description": "Session ID for authentication"
+            }
+          ],
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkflowUpdateRequest"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/WorkflowResponse"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "delete": {
+          "tags": ["workflows"],
+          "summary": "Delete workflow",
+          "description": "Soft delete a workflow with audit trail and cascade handling",
+          "operationId": "delete_workflow_api_workflows__workflow_id__delete",
+          "parameters": [
+            {
+              "name": "workflow_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Workflow Id"
+              }
+            },
+            {
+              "name": "force",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "boolean",
+                "description": "Force delete (hard delete) - use with caution",
+                "default": false,
+                "title": "Force"
+              },
+              "description": "Force delete (hard delete) - use with caution"
+            },
+            {
+              "name": "tenant_id",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "description": "Tenant ID for multi-tenant isolation",
+                "default": "default",
+                "title": "Tenant Id"
+              },
+              "description": "Tenant ID for multi-tenant isolation"
+            },
+            {
+              "name": "session_id",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Session ID for authentication",
+                "title": "Session Id"
+              },
+              "description": "Session ID for authentication"
+            }
+          ],
+          "responses": {
+            "204": {
+              "description": "Successful Response"
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/workflows/{workflow_id}/clone": {
+        "post": {
+          "tags": ["workflows"],
+          "summary": "Clone workflow",
+          "description": "Create a copy of an existing workflow with optional modifications",
+          "operationId": "clone_workflow_api_workflows__workflow_id__clone_post",
+          "parameters": [
+            {
+              "name": "workflow_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Workflow Id"
+              }
+            },
+            {
+              "name": "new_name",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Name for the cloned workflow",
+                "title": "New Name"
+              },
+              "description": "Name for the cloned workflow"
+            },
+            {
+              "name": "tenant_id",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "description": "Tenant ID for multi-tenant isolation",
+                "default": "default",
+                "title": "Tenant Id"
+              },
+              "description": "Tenant ID for multi-tenant isolation"
+            },
+            {
+              "name": "session_id",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Session ID for authentication",
+                "title": "Session Id"
+              },
+              "description": "Session ID for authentication"
+            }
+          ],
+          "responses": {
+            "201": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/WorkflowResponse"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/workflows/{workflow_id}/validate": {
+        "post": {
+          "tags": ["workflows"],
+          "summary": "Validate workflow",
+          "description": "Validate workflow definition, nodes, and connections",
+          "operationId": "validate_workflow_api_workflows__workflow_id__validate_post",
+          "parameters": [
+            {
+              "name": "workflow_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Workflow Id"
+              }
+            },
+            {
+              "name": "tenant_id",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "description": "Tenant ID for multi-tenant isolation",
+                "default": "default",
+                "title": "Tenant Id"
+              },
+              "description": "Tenant ID for multi-tenant isolation"
+            },
+            {
+              "name": "session_id",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Session ID for authentication",
+                "title": "Session Id"
+              },
+              "description": "Session ID for authentication"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/WorkflowValidationResponse"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/workflows/{workflow_id}/execute": {
+        "post": {
+          "tags": ["workflows"],
+          "summary": "Execute workflow",
+          "description": "Start execution of a workflow with real-time progress updates via WebSocket",
+          "operationId": "execute_workflow_api_workflows__workflow_id__execute_post",
+          "parameters": [
+            {
+              "name": "workflow_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Workflow Id"
+              }
+            },
+            {
+              "name": "tenant_id",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "description": "Tenant ID for multi-tenant isolation",
+                "default": "default",
+                "title": "Tenant Id"
+              },
+              "description": "Tenant ID for multi-tenant isolation"
+            },
+            {
+              "name": "session_id",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Session ID for authentication",
+                "title": "Session Id"
+              },
+              "description": "Session ID for authentication"
+            }
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Execution Inputs"
+                }
+              }
+            }
+          },
+          "responses": {
+            "201": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ExecutionResponse"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/workflows/from-template/{template_id}": {
+        "post": {
+          "tags": ["workflows"],
+          "summary": "Create workflow from template",
+          "description": "Create a new workflow instance from a template",
+          "operationId": "create_workflow_from_template_api_workflows_from_template__template_id__post",
+          "parameters": [
+            {
+              "name": "template_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Template ID",
+                "title": "Template Id"
+              },
+              "description": "Template ID"
+            },
+            {
+              "name": "name",
+              "in": "query",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Name for the new workflow",
+                "title": "Name"
+              },
+              "description": "Name for the new workflow"
+            },
+            {
+              "name": "description",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Description for the new workflow",
+                "title": "Description"
+              },
+              "description": "Description for the new workflow"
+            },
+            {
+              "name": "tenant_id",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "description": "Tenant ID for multi-tenant isolation",
+                "default": "default",
+                "title": "Tenant Id"
+              },
+              "description": "Tenant ID for multi-tenant isolation"
+            },
+            {
+              "name": "session_id",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Session ID for authentication",
+                "title": "Session Id"
+              },
+              "description": "Session ID for authentication"
+            }
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "additionalProperties": true
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Parameters"
+                }
+              }
+            }
+          },
+          "responses": {
+            "201": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/WorkflowResponse"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

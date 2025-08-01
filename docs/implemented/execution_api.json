@@ -1,0 +1,609 @@
+{
+  "endpoints": [
+    {
+      "/api/v1/executions/stats": {
+        "get": {
+          "tags": ["v1", "executions"],
+          "summary": "Get execution statistics",
+          "description": "Get aggregated statistics about workflow executions",
+          "operationId": "get_execution_stats_api_v1_executions_stats_get",
+          "parameters": [
+            {
+              "name": "tenant_id",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "description": "Tenant ID for multi-tenant isolation",
+                "default": "default",
+                "title": "Tenant Id"
+              },
+              "description": "Tenant ID for multi-tenant isolation"
+            },
+            {
+              "name": "session_id",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Session ID for authentication",
+                "title": "Session Id"
+              },
+              "description": "Session ID for authentication"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ExecutionStatsResponse"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/v1/executions/{execution_id}": {
+        "get": {
+          "tags": ["v1", "executions"],
+          "summary": "Get execution details",
+          "description": "Retrieve detailed information about a specific workflow execution",
+          "operationId": "get_execution_api_v1_executions__execution_id__get",
+          "parameters": [
+            {
+              "name": "execution_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Execution ID",
+                "title": "Execution Id"
+              },
+              "description": "Execution ID"
+            },
+            {
+              "name": "tenant_id",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "description": "Tenant ID for multi-tenant isolation",
+                "default": "default",
+                "title": "Tenant Id"
+              },
+              "description": "Tenant ID for multi-tenant isolation"
+            },
+            {
+              "name": "session_id",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Session ID for authentication",
+                "title": "Session Id"
+              },
+              "description": "Session ID for authentication"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ExecutionResponse"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/v1/executions/": {
+        "get": {
+          "tags": ["v1", "executions"],
+          "summary": "List executions",
+          "description": "Get a paginated list of workflow executions with filtering",
+          "operationId": "list_executions_api_v1_executions__get",
+          "parameters": [
+            {
+              "name": "page",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "Page number (1-based)",
+                "default": 1,
+                "title": "Page"
+              },
+              "description": "Page number (1-based)"
+            },
+            {
+              "name": "limit",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "integer",
+                "maximum": 100,
+                "minimum": 1,
+                "description": "Items per page",
+                "default": 50,
+                "title": "Limit"
+              },
+              "description": "Items per page"
+            },
+            {
+              "name": "status",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Filter by execution status",
+                "title": "Status"
+              },
+              "description": "Filter by execution status"
+            },
+            {
+              "name": "workflow_id",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Filter by workflow ID",
+                "title": "Workflow Id"
+              },
+              "description": "Filter by workflow ID"
+            },
+            {
+              "name": "trigger_type",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Filter by trigger type",
+                "title": "Trigger Type"
+              },
+              "description": "Filter by trigger type"
+            },
+            {
+              "name": "started_after",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Filter executions started after this datetime (ISO format)",
+                "title": "Started After"
+              },
+              "description": "Filter executions started after this datetime (ISO format)"
+            },
+            {
+              "name": "started_before",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Filter executions started before this datetime (ISO format)",
+                "title": "Started Before"
+              },
+              "description": "Filter executions started before this datetime (ISO format)"
+            },
+            {
+              "name": "tenant_id",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "description": "Tenant ID for multi-tenant isolation",
+                "default": "default",
+                "title": "Tenant Id"
+              },
+              "description": "Tenant ID for multi-tenant isolation"
+            },
+            {
+              "name": "session_id",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Session ID for authentication",
+                "title": "Session Id"
+              },
+              "description": "Session ID for authentication"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ExecutionListResponse"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/v1/executions/start": {
+        "post": {
+          "tags": ["v1", "executions"],
+          "summary": "Start workflow execution",
+          "description": "Start a new workflow execution with provided inputs",
+          "operationId": "start_execution_api_v1_executions_start_post",
+          "parameters": [
+            {
+              "name": "session_id",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Session ID for authentication",
+                "title": "Session Id"
+              },
+              "description": "Session ID for authentication"
+            }
+          ],
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExecutionStartRequest"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ExecutionResponse"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/v1/executions/workflows/{workflow_id}/counts": {
+        "get": {
+          "tags": ["v1", "executions"],
+          "summary": "Get execution counts for workflow",
+          "description": "Get execution counts by status for a specific workflow",
+          "operationId": "get_workflow_execution_counts_api_v1_executions_workflows__workflow_id__counts_get",
+          "parameters": [
+            {
+              "name": "workflow_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Workflow ID",
+                "title": "Workflow Id"
+              },
+              "description": "Workflow ID"
+            },
+            {
+              "name": "tenant_id",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "description": "Tenant ID for multi-tenant isolation",
+                "default": "default",
+                "title": "Tenant Id"
+              },
+              "description": "Tenant ID for multi-tenant isolation"
+            },
+            {
+              "name": "session_id",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Session ID for authentication",
+                "title": "Session Id"
+              },
+              "description": "Session ID for authentication"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {}
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/v1/executions/{execution_id}/cancel": {
+        "post": {
+          "tags": ["v1", "executions"],
+          "summary": "Cancel execution",
+          "description": "Cancel a running workflow execution",
+          "operationId": "cancel_execution_api_v1_executions__execution_id__cancel_post",
+          "parameters": [
+            {
+              "name": "execution_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Execution ID",
+                "title": "Execution Id"
+              },
+              "description": "Execution ID"
+            },
+            {
+              "name": "reason",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "description": "Cancellation reason",
+                "default": "User requested cancellation",
+                "title": "Reason"
+              },
+              "description": "Cancellation reason"
+            },
+            {
+              "name": "tenant_id",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "description": "Tenant ID for multi-tenant isolation",
+                "default": "default",
+                "title": "Tenant Id"
+              },
+              "description": "Tenant ID for multi-tenant isolation"
+            },
+            {
+              "name": "session_id",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Session ID for authentication",
+                "title": "Session Id"
+              },
+              "description": "Session ID for authentication"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ExecutionResponse"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/v1/executions/{execution_id}/progress": {
+        "get": {
+          "tags": ["v1", "executions"],
+          "summary": "Get execution progress",
+          "description": "Get real-time progress information for a workflow execution",
+          "operationId": "get_execution_progress_api_v1_executions__execution_id__progress_get",
+          "parameters": [
+            {
+              "name": "execution_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Execution ID",
+                "title": "Execution Id"
+              },
+              "description": "Execution ID"
+            },
+            {
+              "name": "tenant_id",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "description": "Tenant ID for multi-tenant isolation",
+                "default": "default",
+                "title": "Tenant Id"
+              },
+              "description": "Tenant ID for multi-tenant isolation"
+            },
+            {
+              "name": "session_id",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Session ID for authentication",
+                "title": "Session Id"
+              },
+              "description": "Session ID for authentication"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ExecutionProgressResponse"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

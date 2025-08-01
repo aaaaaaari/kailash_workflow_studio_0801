@@ -1,0 +1,427 @@
+{
+  "endpoints": [
+    {
+      "/api/templates/": {
+        "get": {
+          "tags": ["templates"],
+          "summary": "List workflow templates",
+          "description": "Get a list of available workflow templates with filtering",
+          "operationId": "list_templates_api_templates__get",
+          "parameters": [
+            {
+              "name": "page",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "Page number (1-based)",
+                "default": 1,
+                "title": "Page"
+              },
+              "description": "Page number (1-based)"
+            },
+            {
+              "name": "limit",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "integer",
+                "maximum": 100,
+                "minimum": 1,
+                "description": "Items per page",
+                "default": 50,
+                "title": "Limit"
+              },
+              "description": "Items per page"
+            },
+            {
+              "name": "category",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Filter by category",
+                "title": "Category"
+              },
+              "description": "Filter by category"
+            },
+            {
+              "name": "difficulty",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Filter by difficulty level",
+                "title": "Difficulty"
+              },
+              "description": "Filter by difficulty level"
+            },
+            {
+              "name": "search",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Search in template names and descriptions",
+                "title": "Search"
+              },
+              "description": "Search in template names and descriptions"
+            },
+            {
+              "name": "tags",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Filter by comma-separated tags",
+                "title": "Tags"
+              },
+              "description": "Filter by comma-separated tags"
+            },
+            {
+              "name": "tenant_id",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "description": "Tenant ID for multi-tenant isolation",
+                "default": "default",
+                "title": "Tenant Id"
+              },
+              "description": "Tenant ID for multi-tenant isolation"
+            },
+            {
+              "name": "session_id",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Session ID for authentication",
+                "title": "Session Id"
+              },
+              "description": "Session ID for authentication"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/SimpleTemplateListResponse"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/templates/categories": {
+        "get": {
+          "tags": ["templates"],
+          "summary": "List template categories",
+          "description": "Get available template categories with counts",
+          "operationId": "list_template_categories_api_templates_categories_get",
+          "parameters": [
+            {
+              "name": "tenant_id",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "description": "Tenant ID for multi-tenant isolation",
+                "default": "default",
+                "title": "Tenant Id"
+              },
+              "description": "Tenant ID for multi-tenant isolation"
+            },
+            {
+              "name": "session_id",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Session ID for authentication",
+                "title": "Session Id"
+              },
+              "description": "Session ID for authentication"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": true
+                    },
+                    "title": "Response List Template Categories Api Templates Categories Get"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/templates/{template_id}": {
+        "get": {
+          "tags": ["templates"],
+          "summary": "Get template details",
+          "description": "Get detailed information about a specific workflow template",
+          "operationId": "get_template_api_templates__template_id__get",
+          "parameters": [
+            {
+              "name": "template_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Template ID",
+                "title": "Template Id"
+              },
+              "description": "Template ID"
+            },
+            {
+              "name": "tenant_id",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "description": "Tenant ID for multi-tenant isolation",
+                "default": "default",
+                "title": "Tenant Id"
+              },
+              "description": "Tenant ID for multi-tenant isolation"
+            },
+            {
+              "name": "session_id",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Session ID for authentication",
+                "title": "Session Id"
+              },
+              "description": "Session ID for authentication"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/SimpleTemplateResponse"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/templates/{template_id}/instantiate": {
+        "post": {
+          "tags": ["templates"],
+          "summary": "Create workflow from template",
+          "description": "Create a new workflow instance from a template",
+          "operationId": "create_workflow_from_template_api_templates__template_id__instantiate_post",
+          "parameters": [
+            {
+              "name": "template_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Template ID",
+                "title": "Template Id"
+              },
+              "description": "Template ID"
+            },
+            {
+              "name": "name",
+              "in": "query",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Name for the new workflow",
+                "title": "Name"
+              },
+              "description": "Name for the new workflow"
+            },
+            {
+              "name": "description",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Description for the new workflow",
+                "title": "Description"
+              },
+              "description": "Description for the new workflow"
+            },
+            {
+              "name": "tenant_id",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "description": "Tenant ID for multi-tenant isolation",
+                "default": "default",
+                "title": "Tenant Id"
+              },
+              "description": "Tenant ID for multi-tenant isolation"
+            },
+            {
+              "name": "session_id",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Session ID for authentication",
+                "title": "Session Id"
+              },
+              "description": "Session ID for authentication"
+            }
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "additionalProperties": true
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Parameters"
+                }
+              }
+            }
+          },
+          "responses": {
+            "201": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/WorkflowResponse"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

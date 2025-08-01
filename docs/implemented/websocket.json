@@ -1,0 +1,91 @@
+{
+  "endpoints": [
+    {
+      "/api/ws/workflows/{workflow_id}/notify": {
+        "post": {
+          "tags": ["websocket", "realtime"],
+          "summary": "Send Workflow Notification",
+          "description": "Send notification to all WebSocket connections for a workflow\nUsed by other services to broadcast updates",
+          "operationId": "send_workflow_notification_api_ws_workflows__workflow_id__notify_post",
+          "parameters": [
+            {
+              "name": "workflow_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Workflow Id"
+              }
+            },
+            {
+              "name": "exclude_user",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Exclude User"
+              }
+            }
+          ],
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Message"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {}
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/ws/websocket/stats": {
+        "get": {
+          "tags": ["websocket", "realtime"],
+          "summary": "Get Websocket Stats",
+          "description": "Get WebSocket connection statistics",
+          "operationId": "get_websocket_stats_api_ws_websocket_stats_get",
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
